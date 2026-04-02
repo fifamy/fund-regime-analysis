@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>公募基金发行时点与规模走势</title>
+    <meta name="description" content="按发行前市场行情分组，查看普通股票型与偏股混合型基金在成立后1年、3年、5年的规模走势与保持率。" />
+    <meta property="og:title" content="公募基金发行时点与规模走势" />
+    <meta property="og:description" content="支持手机查看的交互式基金发行时点分析页面。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="page-noise"></div>
+      <main class="page" id="app">
+        <section class="hero reveal">
+          <div class="hero-topline">Wind Level2 · HS300 · Median NAV</div>
+          <h1>公募基金发行时点与规模走势</h1>
+          <p>
+            按发行前市场行情分组，追踪基金成立后 1 年、3 年、5 年的资产净值变化。
+            目标是把复杂表格变成手机里也能顺手看懂的互动页面。
+          </p>
+          <div class="hero-pills">
+            <span>普通股票型 885 只</span>
+            <span>偏股混合型 4,551 只</span>
+            <span>手机优先展示</span>
+          </div>
+        </section>
+
+        <section class="summary-grid reveal">
+          <article class="summary-card cool">
+            <div class="summary-label">低位发行</div>
+            <div class="summary-title">市场越冷，长期规模越容易留下来</div>
+            <div class="summary-copy">大跌区间成立的产品，起步通常更小，但 5 年后的规模保持率明显更高。</div>
+          </article>
+          <article class="summary-card hot">
+            <div class="summary-label">高位发行</div>
+            <div class="summary-title">热度带来首发规模，也更容易留下缩水压力</div>
+            <div class="summary-copy">大涨区间成立的产品往往首发更大，但后续赎回和净值回撤会吞掉不少规模。</div>
+          </article>
+        </section>
+
+        <section class="controls reveal">
+          <div class="toggle-group" id="fund-type-toggle">
+            <button class="toggle is-active" data-type="stock">普通股票型</button>
+            <button class="toggle" data-type="mixed">偏股混合型</button>
+          </div>
+          <div class="tab-group" id="main-tabs">
+            <button class="tab is-active" data-tab="core">核心发现</button>
+            <button class="tab" data-tab="regime">行情分组</button>
+            <button class="tab" data-tab="yearly">年度走势</button>
+            <button class="tab" data-tab="cross">时期×行情</button>
+          </div>
+        </section>
+
+        <section class="panel is-active reveal" id="panel-core">
+          <div class="hero-stats" id="hero-stats"></div>
+          <div class="card">
+            <div class="card-head">
+              <h2>前 6 个月行情下的规模轨迹</h2>
+              <p>看不同市场温度下，基金从成立到 5 年后的规模中位数变化。</p>
+            </div>
+            <div class="chart-wrap">
+              <div id="core-line-chart"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>5 年规模保持率</h2>
+              <p>保持率 = 5 年后规模中位数 / 成立规模中位数。</p>
+            </div>
+            <div class="chart-wrap">
+              <div id="core-bar-chart"></div>
+            </div>
+          </div>
+          <div class="insight-card">
+            <h3>这页想说明什么</h3>
+            <p>两类基金都呈现出同一个方向：熊市附近发行的产品，长期更容易把规模留住；牛市热度高位发行的产品，更容易在后续经历缩水。</p>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="panel-regime">
+          <div class="inline-controls" id="lookback-toggle">
+            <button class="subtab is-active" data-lookback="3M">前 3 个月</button>
+            <button class="subtab" data-lookback="6M">前 6 个月</button>
+            <button class="subtab" data-lookback="12M">前 12 个月</button>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2 id="regime-chart-title">前 3 个月行情分组轨迹</h2>
+              <p>切换不同回望窗口，比较区分度变化。</p>
+            </div>
+            <div class="chart-wrap">
+              <div id="regime-line-chart"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>分组明细表</h2>
+              <p>适合在手机里快速核对成立规模、5 年规模与保持率。</p>
+            </div>
+            <div class="table-wrap" id="regime-table"></div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="panel-yearly">
+          <div class="card">
+            <div class="card-head">
+              <h2>年度发行规模与市场环境</h2>
+              <p>每一年的成立规模、后续规模和发行前市场收益放在一起看。</p>
+            </div>
+            <div class="chart-wrap">
+              <div id="yearly-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="panel-cross">
+          <div class="card">
+            <div class="card-head">
+              <h2>时期 × 行情</h2>
+              <p>同样的行情分组，在不同年代会有很不一样的 5 年保持率。</p>
+            </div>
+            <div id="cross-groups"></div>
+          </div>
+        </section>
+
+        <footer class="footer reveal">
+          <div>适合部署到 GitHub Pages，供微信里直接打开。</div>
+          <div>如果后续需要微信卡片封面图，可以再补一张 `og-image`。</div>
+        </footer>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
